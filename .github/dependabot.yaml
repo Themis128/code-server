@@ -29,3 +29,8 @@ updates:
       - dependency-name: "@types/node"
         update-types:
           - version-update:semver-major
+      # proxy-agent v7+ is ESM-only — unresolvable under this repo's
+      # moduleResolution=node / commonjs build (TS2307). Stay on v6.
+      - dependency-name: "proxy-agent"
+        update-types:
+          - version-update:semver-major
