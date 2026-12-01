@@ -150,5 +150,8 @@
       "^.+\\.(css|less)$": "<rootDir>/test/utils/cssStub.ts"
     },
     "globalSetup": "<rootDir>/test/utils/globalUnitSetup.ts"
+  },
+  "overrides": {
+    "cross-spawn": "7.1.2"
   }
 }
