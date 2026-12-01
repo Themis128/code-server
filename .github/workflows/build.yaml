@@ -297,7 +297,7 @@ jobs:
       - run: SKIP_SUBMODULE_DEPS=1 npm ci
 
       - name: Download npm package
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: npm-package
 
@@ -346,7 +346,7 @@ jobs:
       - run: SKIP_SUBMODULE_DEPS=1 npm ci
 
       - name: Download npm package
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: npm-package
 
