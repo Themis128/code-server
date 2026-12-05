@@ -113,7 +113,7 @@ export const register = async (app: App, args: DefaultedArgs): Promise<Disposabl
     await pathProxy.proxy(req, res)
   })
   app.wsRouter.get("/proxy/:port/{*path}", async (req) => {
-    await pathProxy.wsProxy(req as pluginapi.WebsocketRequest)
+    await pathProxy.wsProxy(req as unknown as pluginapi.WebsocketRequest)
   })
   // These two routes pass through the path directly.
   // So the proxied app must be aware it is running
@@ -125,7 +125,7 @@ export const register = async (app: App, args: DefaultedArgs): Promise<Disposabl
     })
   })
   app.wsRouter.get("/absproxy/:port/{*path}", async (req) => {
-    await pathProxy.wsProxy(req as pluginapi.WebsocketRequest, {
+    await pathProxy.wsProxy(req as unknown as pluginapi.WebsocketRequest, {
       passthroughPath: true,
       proxyBasePath: args["abs-proxy-base-path"],
     })
